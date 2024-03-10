@@ -1,0 +1,33 @@
+{
+  "author": {
+    "email": "kyle@helmick.dev",
+    "name": "Kyle Helmick",
+    "url": "https://kyle.helmick.dev"
+  },
+  "contributors": [],
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "ts-node": "^10.9.2"
+  },
+  "description": "Discord Bot for Symphony Gaming",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.2",
+    "typescript-eslint": "^7.1.1"
+  },
+  "homepage": "https://github.com/SymphonyGaming/SymphonyMaestro",
+  "license": "GPL-3.0-only",
+  "module": "src/index.ts",
+  "name": "symphony-maestro",
+  "private": "true",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/SymphonyGaming/SymphonyMaestro.git"
+  },
+  "scripts": {
+    "start": "bun src/index.ts"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
