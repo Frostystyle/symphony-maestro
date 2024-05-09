@@ -1,5 +1,5 @@
 import { Client, Collection, Events, GatewayIntentBits, REST, RESTPostAPIApplicationCommandsJSONBody, Routes } from 'discord.js';
-import { clientId, token } from './config.json';
+import { clientId, token } from './discord.config.json';
 import { PingCommand } from 'commands/ping';
 import { Command } from 'commands/command';
 import { ListIPsCommand } from 'commands/listServerIps';
