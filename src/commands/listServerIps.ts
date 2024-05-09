@@ -2,11 +2,12 @@ import { SlashCommandBuilder, EmbedBuilder } from "discord.js";
 import { Command } from "./command";
 import * as ips from "../ips.config.json";
 
-export const ListIPsCommand: Command = {
+export default {
     data: new SlashCommandBuilder()
         .setName('ips')
         .setDescription('List of minecraft server ips'),
-    async execute(interaction) {
+    
+    execute: async(interaction) => {
         const description: string[] = [];
 
         Object.keys(ips).forEach((k) => {
@@ -26,4 +27,4 @@ export const ListIPsCommand: Command = {
             ephemeral: true
         });
     }
-};
+} as Command;

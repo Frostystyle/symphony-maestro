@@ -1,14 +1,27 @@
 import { Client, Collection, Events, GatewayIntentBits, REST, RESTPostAPIApplicationCommandsJSONBody, Routes } from 'discord.js';
 import { clientId, token } from './discord.config.json';
-import { PingCommand } from 'commands/ping';
 import { Command } from 'commands/command';
-import { ListIPsCommand } from 'commands/listServerIps';
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
 
-// Load commands
 const commands: Collection<string, Command> = new Collection<string, Command>();
-// This is where you register commands
-commands.set(PingCommand.data.name, PingCommand);
-commands.set(ListIPsCommand.data.name, ListIPsCommand);
+
+await (async () => {
+    try {
+        const fileNames = await readdir("./src/commands"); // returns a JS array of just short/local file-names, not paths.
+        const filePaths = fileNames.map(fn => join("commands", fn));
+
+        for (const filePath of filePaths) {
+            const { default: DynamicCommand } = await import(filePath);
+            if (DynamicCommand !== undefined) {
+                commands.set(DynamicCommand.data.name, DynamicCommand);
+            }
+        }
+    }
+    catch (err) {
+        console.error(err); // depending on your application, this `catch` block (as-is) may be inappropriate; consider instead, either not-catching and/or re-throwing a new Error with the previous err attached.
+    }
+})();
 
 const commandsJson: RESTPostAPIApplicationCommandsJSONBody[] = Array.from(commands.entries()).map(entry => entry[1].data.toJSON());
 
