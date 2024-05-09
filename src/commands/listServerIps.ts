@@ -21,6 +21,9 @@ export const ListIPsCommand: Command = {
             .setDescription(description.join("\n"))
             .setFooter({ text: "Made with ❤️ by Lemons" });
 
-        interaction.reply({ embeds: [embed] });
+        interaction.reply({
+            embeds: [embed],
+            ephemeral: true
+        });
     }
 };
