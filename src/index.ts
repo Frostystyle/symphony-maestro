@@ -5,12 +5,12 @@ import { Command } from 'commands/command';
 import { ListIPsCommand } from 'commands/listServerIps';
 
 // Load commands
-const commands: Collection<String, Command> = new Collection();
+const commands: Collection<string, Command> = new Collection<string, Command>();
 // This is where you register commands
 commands.set(PingCommand.data.name, PingCommand);
 commands.set(ListIPsCommand.data.name, ListIPsCommand);
 
-const commandsJson: Array<RESTPostAPIApplicationCommandsJSONBody> = Array.from(commands.entries()).map(entry => entry[1].data.toJSON());
+const commandsJson: RESTPostAPIApplicationCommandsJSONBody[] = Array.from(commands.entries()).map(entry => entry[1].data.toJSON());
 
 // Create the discord client
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });

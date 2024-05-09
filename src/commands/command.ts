@@ -1,6 +1,6 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 
-export type Command = {
+export interface Command {
     data: SlashCommandBuilder,
     execute: CommandExecuteFunction
 }

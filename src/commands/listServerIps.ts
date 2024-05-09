@@ -7,7 +7,7 @@ export const ListIPsCommand: Command = {
         .setName('ips')
         .setDescription('List of minecraft server ips'),
     async execute(interaction) {
-        var description: string[] = [];
+        const description: string[] = [];
 
         Object.keys(ips).forEach((k) => {
             if (k !== "default") {
